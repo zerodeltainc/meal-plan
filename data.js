@@ -113,7 +113,7 @@ window.MEAL_PLAN = {
             ["Tofu", "5 oz", "cook"],
             ["Turmeric", ""],
             ["Spinach", "", "cook"],
-            ["Red bell pepper (diced)", "1/2 cup", "cook"],
+            ["Red bell pepper or zucchini (diced)", "1/2 cup", "cook"],
             ["Whole-grain toast (no spread)", "1 slice", "toast"],
           ],
         },
