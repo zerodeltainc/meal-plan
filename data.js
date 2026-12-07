@@ -39,7 +39,7 @@ window.MEAL_PLAN = {
           name: "Edamame & Apple",
           cal: 240,
           ingredients: [
-            ["Steamed edamame", "1 cup", "cook"],
+            ["Steamed edamame", "1 cup"],
             ["Apple", "1 small"],
           ],
         },
@@ -130,7 +130,7 @@ window.MEAL_PLAN = {
           name: "Roasted Chickpeas & Pear",
           cal: 230,
           ingredients: [
-            ["Roasted chickpeas", "1/2 cup", "cook"],
+            ["Roasted chickpeas", "1/2 cup"],
             ["Pear", "1"],
           ],
         },
@@ -178,7 +178,7 @@ window.MEAL_PLAN = {
           name: "Edamame & Almonds",
           cal: 240,
           ingredients: [
-            ["Edamame", "3/4 cup", "cook"],
+            ["Edamame", "3/4 cup"],
             ["Almonds", "15"],
           ],
         },
@@ -271,7 +271,7 @@ window.MEAL_PLAN = {
           name: "Edamame & Pistachios",
           cal: 270,
           ingredients: [
-            ["Edamame", "1 cup", "cook"],
+            ["Edamame", "1 cup"],
             ["Pistachios", "15"],
           ],
         },
@@ -281,7 +281,7 @@ window.MEAL_PLAN = {
           ingredients: [
             ["Buckwheat soba", "", "cook"],
             ["Baked tofu", "5 oz", "cook"],
-            ["Edamame", "", "cook"],
+            ["Edamame", ""],
             ["Cabbage", "", "cook"],
             ["Sesame-ginger dressing (no oil)", "light"],
           ],
