@@ -1,0 +1,334 @@
+// Meal plan data — transcribed from "7-Day Vegetarian Portfolio Meal Plan".
+// Calories are estimates (±10–15%). Edit this file to change the plan.
+window.MEAL_PLAN = {
+  title: "7-Day Vegetarian Portfolio Plan",
+  rules: ["No oil", "No dairy", "No paneer", "No sugar"],
+  methods: "Steamed, water-sautéed, dry-roasted or baked. Brown rice swapped to quinoa.",
+  note:
+    "With no oil and no sterol spread, the 2 g/day plant-sterol target is not met by food alone. Talk to your doctor about a supplement or fortified option.",
+  days: [
+    {
+      day: 1,
+      total: 1480,
+      meals: {
+        breakfast: {
+          name: "Oatmeal Bowl",
+          cal: 520,
+          ingredients: [
+            ["Rolled oats", "3/4 cup"],
+            ["Soy milk", "1 cup"],
+            ["Flaxseed", "1 tbsp"],
+            ["Berries", "1/2 cup"],
+            ["Almonds", "15"],
+          ],
+        },
+        lunch: {
+          name: "Chickpea & Barley Bowl",
+          cal: 360,
+          ingredients: [
+            ["Barley (cooked)", "1 cup"],
+            ["Chickpeas", "3/4 cup"],
+            ["Cucumber", ""],
+            ["Tomato", ""],
+            ["Fresh herbs", ""],
+            ["Lemon dressing (no oil)", ""],
+          ],
+        },
+        snack: {
+          name: "Edamame & Apple",
+          cal: 240,
+          ingredients: [
+            ["Steamed edamame", "1 cup"],
+            ["Apple", "1 small"],
+          ],
+        },
+        dinner: {
+          name: "Tofu & Eggplant",
+          cal: 360,
+          method: "Water-sautéed",
+          ingredients: [
+            ["Tofu", "5 oz"],
+            ["Eggplant", ""],
+            ["Garlic", ""],
+            ["Low-sodium soy sauce", ""],
+            ["Quinoa (cooked)", "1/2 cup"],
+          ],
+        },
+      },
+    },
+    {
+      day: 2,
+      total: 1300,
+      meals: {
+        breakfast: {
+          name: "Soy Yogurt Parfait",
+          cal: 420,
+          ingredients: [
+            ["Soy yogurt", "1 cup"],
+            ["Chia seeds", "1 tbsp"],
+            ["Strawberries", "1/2 cup"],
+            ["Walnuts", "1/4 cup"],
+          ],
+        },
+        lunch: {
+          name: "Lentil Soup & Toast",
+          cal: 330,
+          ingredients: [
+            ["Brown lentil & vegetable soup", "1.5 cups"],
+            ["Sprouted whole-grain toast (no spread)", "1 slice"],
+          ],
+        },
+        snack: {
+          name: "Orange & Pistachios",
+          cal: 150,
+          ingredients: [
+            ["Orange", "1 medium"],
+            ["Pistachios", "15"],
+          ],
+        },
+        dinner: {
+          name: "Black Bean & Okra Skillet",
+          cal: 400,
+          ingredients: [
+            ["Black beans", "1 cup"],
+            ["Okra", ""],
+            ["Tomato", ""],
+            ["Cumin", ""],
+            ["Whole-wheat tortilla", "1"],
+          ],
+        },
+      },
+    },
+    {
+      day: 3,
+      total: 1460,
+      meals: {
+        breakfast: {
+          name: "Tofu Scramble",
+          cal: 280,
+          ingredients: [
+            ["Tofu", "5 oz"],
+            ["Turmeric", ""],
+            ["Spinach", ""],
+            ["Mushrooms", ""],
+            ["Whole-grain toast (no spread)", "1 slice"],
+          ],
+        },
+        lunch: {
+          name: "Almond Butter Wrap",
+          cal: 480,
+          ingredients: [
+            ["Whole-grain wrap", "1"],
+            ["Almond butter", "2 tbsp"],
+            ["Banana", "1"],
+            ["Hemp seeds", "1 tbsp"],
+            ["Baby carrots", "side"],
+          ],
+        },
+        snack: {
+          name: "Roasted Chickpeas & Pear",
+          cal: 230,
+          ingredients: [
+            ["Roasted chickpeas", "1/2 cup"],
+            ["Pear", "1"],
+          ],
+        },
+        dinner: {
+          name: "Tempeh & Broccoli",
+          cal: 470,
+          method: "Baked / dry-roasted",
+          ingredients: [
+            ["Tempeh", "4 oz"],
+            ["Broccoli", ""],
+            ["Barley (cooked)", "3/4 cup"],
+          ],
+        },
+      },
+    },
+    {
+      day: 4,
+      total: 1510,
+      meals: {
+        breakfast: {
+          name: "Overnight Oats",
+          cal: 530,
+          ingredients: [
+            ["Rolled oats", "3/4 cup"],
+            ["Soy milk", "1 cup"],
+            ["Chia seeds", "1 tbsp"],
+            ["Cinnamon", ""],
+            ["Apple", "1"],
+            ["Pecan halves", "12"],
+          ],
+        },
+        lunch: {
+          name: "White Bean Salad",
+          cal: 370,
+          ingredients: [
+            ["Cannellini beans", "1 cup"],
+            ["Arugula", ""],
+            ["Cherry tomatoes", ""],
+            ["Olives", ""],
+            ["Lemon dressing (no oil)", ""],
+            ["Whole-grain bread (no spread)", "1 slice"],
+          ],
+        },
+        snack: {
+          name: "Edamame & Almonds",
+          cal: 240,
+          ingredients: [
+            ["Edamame", "3/4 cup"],
+            ["Almonds", "15"],
+          ],
+        },
+        dinner: {
+          name: "Eggplant & Lentil Curry",
+          cal: 370,
+          ingredients: [
+            ["Red lentils", ""],
+            ["Roasted eggplant", ""],
+            ["Tomato-ginger sauce (no oil)", ""],
+            ["Quinoa (cooked)", "1/2 cup"],
+          ],
+        },
+      },
+    },
+    {
+      day: 5,
+      total: 1440,
+      meals: {
+        breakfast: {
+          name: "Soy Protein Smoothie",
+          cal: 380,
+          ingredients: [
+            ["Soy milk", "1 cup"],
+            ["Silken tofu", "1/2 cup"],
+            ["Banana", "1/2"],
+            ["Blueberries", "1/2 cup"],
+            ["Flaxseed", "1 tbsp"],
+            ["Almond butter", "1 tbsp"],
+          ],
+        },
+        lunch: {
+          name: "Quinoa & Black Bean Bowl",
+          cal: 400,
+          ingredients: [
+            ["Quinoa (cooked)", "3/4 cup"],
+            ["Black beans", "3/4 cup"],
+            ["Avocado", ""],
+            ["Salsa", ""],
+            ["Cilantro-lime (no oil)", ""],
+          ],
+        },
+        snack: {
+          name: "Apple & Walnuts",
+          cal: 280,
+          ingredients: [
+            ["Apple", "1"],
+            ["Walnuts", "1/4 cup"],
+          ],
+        },
+        dinner: {
+          name: "Tempeh & Brussels Sprouts",
+          cal: 380,
+          ingredients: [
+            ["Grilled tempeh", "4 oz"],
+            ["Roasted Brussels sprouts", ""],
+            ["Sweet potato wedges", ""],
+          ],
+        },
+      },
+    },
+    {
+      day: 6,
+      total: 1570,
+      meals: {
+        breakfast: {
+          name: "Barley Porridge",
+          cal: 520,
+          ingredients: [
+            ["Barley", "3/4 cup"],
+            ["Soy milk", "1 cup"],
+            ["Pear", "1"],
+            ["Chia seeds", "1 tbsp"],
+            ["Hazelnuts", "15"],
+          ],
+        },
+        lunch: {
+          name: "Hummus Sandwich",
+          cal: 360,
+          ingredients: [
+            ["Whole-grain bread", "2 slices"],
+            ["Hummus", "1/3 cup"],
+            ["Avocado", ""],
+            ["Cucumber", ""],
+            ["Sprouts", ""],
+            ["Roasted red peppers", ""],
+          ],
+        },
+        snack: {
+          name: "Edamame & Pistachios",
+          cal: 270,
+          ingredients: [
+            ["Edamame", "1 cup"],
+            ["Pistachios", "15"],
+          ],
+        },
+        dinner: {
+          name: "Soba Noodles with Tofu",
+          cal: 420,
+          ingredients: [
+            ["Buckwheat soba", ""],
+            ["Baked tofu", "5 oz"],
+            ["Edamame", ""],
+            ["Cabbage", ""],
+            ["Sesame-ginger dressing (no oil)", "light"],
+          ],
+        },
+      },
+    },
+    {
+      day: 7,
+      total: 1370,
+      meals: {
+        breakfast: {
+          name: "Buckwheat Pancakes",
+          cal: 450,
+          ingredients: [
+            ["Buckwheat pancakes (made with soy milk)", "2"],
+            ["Warm berries", ""],
+            ["Walnuts", "2 tbsp"],
+          ],
+        },
+        lunch: {
+          name: "Split Pea Soup & Salad",
+          cal: 310,
+          ingredients: [
+            ["Yellow split pea soup", "1.5 cups"],
+            ["Mixed greens", ""],
+            ["Balsamic (no oil)", ""],
+          ],
+        },
+        snack: {
+          name: "Pear & Almond Butter",
+          cal: 290,
+          ingredients: [
+            ["Pear", "1"],
+            ["Almond butter", "2 tbsp"],
+          ],
+        },
+        dinner: {
+          name: "Stuffed Bell Peppers",
+          cal: 320,
+          method: "Baked (no oil)",
+          ingredients: [
+            ["Bell peppers", "2"],
+            ["TVP or lentils", ""],
+            ["Quinoa", ""],
+            ["Tomato sauce", ""],
+          ],
+        },
+      },
+    },
+  ],
+};

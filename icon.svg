@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="40" fill="#1f5136"/>
+  <circle cx="90" cy="96" r="52" fill="none" stroke="#f6f1e7" stroke-width="10"/>
+  <path d="M90 44a52 52 0 0 1 52 52H90z" fill="#d98b1f"/>
+  <path d="M142 96a52 52 0 0 1-30 47L90 96z" fill="#d0583f"/>
+  <text x="90" y="112" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#f6f1e7">7</text>
+</svg>
