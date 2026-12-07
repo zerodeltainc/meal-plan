@@ -88,6 +88,7 @@
       const meal = day.meals[m.key];
       const open = single || !closed.has(m.key);
       const pct = Math.round((meal.cal / day.total) * 100);
+      const cookCount = meal.ingredients.filter((i) => i[2] === "cook").length;
       return `
       <article class="meal${open ? " is-open" : ""}" style="--c:var(--${m.key})">
         <button type="button" class="meal-head" data-meal="${m.key}" aria-expanded="${open}">
@@ -102,12 +103,18 @@
         <div class="meal-body"><div>
           <ul class="ing">
             ${meal.ingredients
-              .map(([name, qty]) => `<li><span>${esc(name)}</span><span class="q">${esc(qty)}</span></li>`)
+              .map(
+                ([name, qty, flag]) =>
+                  `<li${flag === "cook" ? ' class="is-cook"' : ""}><span class="nm">${esc(name)}${
+                    flag === "cook" ? '<span class="cook">🔥 Cook</span>' : ""
+                  }</span><span class="q">${esc(qty)}</span></li>`
+              )
               .join("")}
           </ul>
           <div class="meal-meta">
             <span class="tag">${pct}% of day</span>
             <span class="tag">${meal.ingredients.length} ingredients</span>
+            ${cookCount ? `<span class="tag tag-cook">🔥 ${cookCount} to cook</span>` : `<span class="tag">No cooking</span>`}
             ${meal.method ? `<span class="tag">${esc(meal.method)}</span>` : ""}
           </div>
         </div></div>

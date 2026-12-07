@@ -7,6 +7,7 @@
   --brand: #1f5136;
   --brand-ink: #fffdf8;
   --on-accent: #ffffff;
+  --cook: #d9480f;
 
   --breakfast: #c97b10;
   --lunch: #4f8a4b;
@@ -31,6 +32,7 @@
     --brand: #8fd1a6;
     --brand-ink: #10241a;
     --on-accent: #14181a;
+    --cook: #ff8a4c;
     --breakfast: #f0a945;
     --lunch: #7cc276;
     --snack: #f08166;
@@ -259,6 +261,25 @@ main {
   border-top: 1px solid var(--line);
   font-size: 15px;
 }
+.ing li .nm { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.ing li.is-cook {
+  margin: 0 -16px 0 -20px;
+  padding-left: 20px;
+  padding-right: 16px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cook) 11%, transparent), transparent 75%);
+  font-weight: 600;
+}
+.cook {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cook);
+  color: var(--on-accent);
+}
+.tag.tag-cook { background: color-mix(in srgb, var(--cook) 14%, transparent); color: var(--cook); }
 .ing li .q { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
 .meal-meta {
   display: flex;
