@@ -30,9 +30,9 @@ After about a minute the site is live at `https://<your-username>.github.io/meal
 ## Use on iPhone
 Open the URL in Safari, tap **Share**, then tap **Add to Home Screen**. It opens full-screen like an app.
 
-- Tap a weekday chip to open that day. Swipe left or right to go to the next or previous day.
+- Tap a day button (Day 1–7) to open that day. Swipe left or right to go to the next or previous day.
 - Tap a meal card to collapse or expand its ingredients.
-- **Today** jumps to today. Day 1 is Monday; to change that, set `DAY1_WEEKDAY` in `app.js`.
+- The app reopens on the last day you viewed. Use the **All Day / Breakfast / Lunch / Snack / Dinner** buttons to show a single meal; your choice stays as you switch days.
 - Links can point to a specific day, e.g. `.../meal-plan/#day=3` or `#view=week`.
 
 ## Preview locally

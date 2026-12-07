@@ -6,8 +6,9 @@
   --line: #e6dfd0;
   --brand: #1f5136;
   --brand-ink: #fffdf8;
+  --on-accent: #ffffff;
 
-  --breakfast: #d98b1f;
+  --breakfast: #c97b10;
   --lunch: #4f8a4b;
   --snack: #d0583f;
   --dinner: #47508f;
@@ -29,6 +30,7 @@
     --line: #2b3335;
     --brand: #8fd1a6;
     --brand-ink: #10241a;
+    --on-accent: #14181a;
     --breakfast: #f0a945;
     --lunch: #7cc276;
     --snack: #f08166;
@@ -84,16 +86,6 @@ h1 {
   font: 650 34px/1.05 var(--serif);
   letter-spacing: -0.01em;
 }
-.today-btn {
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--brand);
-}
-
 /* Day chips */
 .days {
   display: grid;
@@ -117,11 +109,8 @@ h1 {
 .chip:active { transform: scale(0.95); }
 .chip .d { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
 .chip .n { font: 650 20px/1.1 var(--serif); }
-.chip .dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; margin-top: 2px; }
-.chip.is-today .dot { background: var(--snack); }
 .chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .chip.is-active .d { color: color-mix(in srgb, var(--brand-ink) 75%, transparent); }
-.chip.is-active.is-today .dot { background: var(--brand-ink); }
 
 /* Meal filter (segmented control) */
 .meal-filter {
@@ -145,10 +134,11 @@ h1 {
   white-space: nowrap;
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
+/* Selected tab: solid fill in the meal's own color (green for All Day) */
 .seg.is-active {
-  background: var(--surface);
-  color: var(--c, var(--ink));
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  background: var(--c, var(--brand));
+  color: var(--on-accent);
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--c, var(--brand)) 60%, transparent);
 }
 @media (max-width: 360px) {
   .seg { font-size: 12px; }

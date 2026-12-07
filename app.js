@@ -1,10 +1,6 @@
 (() => {
   const plan = window.MEAL_PLAN;
 
-  // Which weekday is "Day 1". 1 = Monday ... 7 = Sunday.
-  const DAY1_WEEKDAY = 1;
-  const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
   const MEALS = [
     { key: "breakfast", label: "Breakfast", icon: "🥣" },
     { key: "lunch", label: "Lunch", icon: "🥗" },
@@ -17,19 +13,18 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   const avg = Math.round(plan.days.reduce((s, d) => s + d.total, 0) / plan.days.length / 10) * 10;
-  const weekdayFor = (dayNum) => WEEKDAYS[(DAY1_WEEKDAY - 1 + dayNum - 1) % 7];
-  const todayDayNum = () => {
-    const js = new Date().getDay(); // 0 = Sun
-    const iso = js === 0 ? 7 : js; // 1 = Mon .. 7 = Sun
-    return ((iso - DAY1_WEEKDAY + 7) % 7) + 1;
+  const load = (k) => {
+    try { return localStorage.getItem(k); } catch { return null; }
+  };
+  const save = (k, v) => {
+    try { localStorage.setItem(k, v); } catch {}
   };
 
   const MEAL_KEYS = MEALS.map((m) => m.key);
-  const savedMeal = (() => {
-    try { return localStorage.getItem("meal-filter"); } catch { return null; }
-  })();
+  const savedMeal = load("meal-filter");
+  const savedDay = parseInt(load("meal-day"), 10);
   const state = {
-    day: todayDayNum(),
+    day: savedDay >= 1 && savedDay <= 7 ? savedDay : 1, // reopen on the last day viewed
     view: "day",
     meal: MEAL_KEYS.includes(savedMeal) ? savedMeal : "all", // "all" or a meal key
   };
@@ -60,17 +55,13 @@
   }
 
   function renderChips() {
-    const today = todayDayNum();
     $("#days").innerHTML = plan.days
       .map(
         (d) => `
-      <button type="button" class="chip${d.day === state.day && state.view === "day" ? " is-active" : ""}${
-          d.day === today ? " is-today" : ""
-        }" data-day="${d.day}" aria-label="Day ${d.day}, ${weekdayFor(d.day)}${d.day === today ? " (today)" : ""}"
-        aria-pressed="${d.day === state.day}">
-        <span class="d">${weekdayFor(d.day)}</span>
+      <button type="button" class="chip${d.day === state.day && state.view === "day" ? " is-active" : ""}"
+        data-day="${d.day}" aria-label="Day ${d.day}" aria-pressed="${d.day === state.day}">
+        <span class="d">Day</span>
         <span class="n">${d.day}</span>
-        <span class="dot"></span>
       </button>`
       )
       .join("");
@@ -127,7 +118,7 @@
       <div class="summary">
         <div class="summary-head">
           <div class="total">~${fmt(day.total)}<small>cal</small></div>
-          <div class="vs-avg">${weekdayFor(day.day)} · Day ${day.day}<br>${diffTxt}</div>
+          <div class="vs-avg">Day ${day.day}<br>${diffTxt}</div>
         </div>
         ${stackBar(day)}
         <div class="legend">
@@ -152,7 +143,7 @@
         (d) => `
       <button type="button" class="day-row" data-goto="${d.day}">
         <div class="day-row-head">
-          <h3>Day ${d.day}<span>${weekdayFor(d.day)}</span></h3>
+          <h3>Day ${d.day}</h3>
           <b>~${fmt(d.total)}</b>
         </div>
         <div class="bar"><div style="width:${(d.total / max) * 100}%;height:100%">${stackBar(d)}</div></div>
@@ -184,6 +175,7 @@
     else renderWeek();
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t.dataset.view === state.view));
     writeHash();
+    save("meal-day", state.day);
   }
 
   function goDay(n, scroll = true) {
@@ -198,13 +190,12 @@
     const b = e.target.closest("[data-day]");
     if (b) goDay(+b.dataset.day);
   });
-  $("#today-btn").addEventListener("click", () => goDay(todayDayNum()));
 
   $("#meal-filter").addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]");
     if (!b || b.dataset.filter === state.meal) return;
     state.meal = b.dataset.filter;
-    try { localStorage.setItem("meal-filter", state.meal); } catch {}
+    save("meal-filter", state.meal);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
