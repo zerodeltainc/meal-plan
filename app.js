@@ -24,7 +24,15 @@
     return ((iso - DAY1_WEEKDAY + 7) % 7) + 1;
   };
 
-  const state = { day: todayDayNum(), view: "day" };
+  const MEAL_KEYS = MEALS.map((m) => m.key);
+  const savedMeal = (() => {
+    try { return localStorage.getItem("meal-filter"); } catch { return null; }
+  })();
+  const state = {
+    day: todayDayNum(),
+    view: "day",
+    meal: MEAL_KEYS.includes(savedMeal) ? savedMeal : "all", // "all" or a meal key
+  };
   const closed = new Set(); // meal keys the user collapsed
 
   // ---------- URL state ----------
@@ -33,9 +41,14 @@
     const d = parseInt(p.get("day"), 10);
     if (d >= 1 && d <= 7) state.day = d;
     if (p.get("view") === "week") state.view = "week";
+    const m = p.get("meal");
+    if (m === "all" || MEAL_KEYS.includes(m)) state.meal = m;
   }
   function writeHash() {
-    const h = state.view === "week" ? "view=week" : `day=${state.day}`;
+    const h =
+      state.view === "week"
+        ? "view=week"
+        : `day=${state.day}${state.meal !== "all" ? `&meal=${state.meal}` : ""}`;
     history.replaceState(null, "", `#${h}`);
   }
 
@@ -63,14 +76,26 @@
       .join("");
   }
 
+  function renderFilter() {
+    const opts = [{ key: "all", label: "All Day" }, ...MEALS];
+    $("#meal-filter").innerHTML = opts
+      .map(
+        (o) => `<button type="button" class="seg${state.meal === o.key ? " is-active" : ""}" data-filter="${o.key}"
+          aria-pressed="${state.meal === o.key}"${o.key !== "all" ? ` style="--c:var(--${o.key})"` : ""}>${o.label}</button>`
+      )
+      .join("");
+  }
+
   function renderDay() {
     const day = plan.days[state.day - 1];
     const diff = day.total - avg;
     const diffTxt = diff === 0 ? "Right on the week average" : `${diff > 0 ? "+" : "−"}${fmt(Math.abs(diff))} vs. week avg`;
+    const single = state.meal !== "all";
+    const shown = single ? MEALS.filter((m) => m.key === state.meal) : MEALS;
 
-    const meals = MEALS.map((m) => {
+    const meals = shown.map((m) => {
       const meal = day.meals[m.key];
-      const open = !closed.has(m.key);
+      const open = single || !closed.has(m.key);
       const pct = Math.round((meal.cal / day.total) * 100);
       return `
       <article class="meal${open ? " is-open" : ""}" style="--c:var(--${m.key})">
@@ -107,7 +132,7 @@
         ${stackBar(day)}
         <div class="legend">
           ${MEALS.map(
-            (m) => `<div><i style="background:var(--${m.key})"></i>${m.label}<b>${fmt(day.meals[m.key].cal)}</b></div>`
+            (m) => `<div${single && m.key !== state.meal ? ' class="is-dim"' : ""}><i style="background:var(--${m.key})"></i>${m.label}<b>${fmt(day.meals[m.key].cal)}</b></div>`
           ).join("")}
         </div>
       </div>
@@ -150,6 +175,8 @@
 
   function render() {
     renderChips();
+    renderFilter();
+    $("#meal-filter").hidden = state.view !== "day";
     $("#view-day").hidden = state.view !== "day";
     $("#view-week").hidden = state.view !== "week";
     $("#page-title").textContent = state.view === "week" ? "This week" : `Day ${state.day}`;
@@ -172,6 +199,15 @@
     if (b) goDay(+b.dataset.day);
   });
   $("#today-btn").addEventListener("click", () => goDay(todayDayNum()));
+
+  $("#meal-filter").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-filter]");
+    if (!b || b.dataset.filter === state.meal) return;
+    state.meal = b.dataset.filter;
+    try { localStorage.setItem("meal-filter", state.meal); } catch {}
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   document.querySelector(".tabbar").addEventListener("click", (e) => {
     const t = e.target.closest("[data-view]");

@@ -123,6 +123,37 @@ h1 {
 .chip.is-active .d { color: color-mix(in srgb, var(--brand-ink) 75%, transparent); }
 .chip.is-active.is-today .dot { background: var(--brand-ink); }
 
+/* Meal filter (segmented control) */
+.meal-filter {
+  display: flex;
+  gap: 2px;
+  margin: 10px auto 0;
+  padding: 3px;
+  max-width: calc(720px - 28px);
+  width: calc(100% - 28px);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--line) 75%, transparent);
+}
+.seg {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 2px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.seg.is-active {
+  background: var(--surface);
+  color: var(--c, var(--ink));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 360px) {
+  .seg { font-size: 12px; }
+}
+
 /* ---------- Main ---------- */
 main {
   max-width: 720px;
@@ -156,6 +187,7 @@ main {
 .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .legend div { font-size: 12px; color: var(--muted); }
 .legend b { display: block; font-size: 15px; color: var(--ink); font-weight: 650; }
+.legend div.is-dim { opacity: 0.4; }
 .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
 
 /* Meal card */
