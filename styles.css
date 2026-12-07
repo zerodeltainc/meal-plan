@@ -269,15 +269,16 @@ main {
   background: linear-gradient(90deg, color-mix(in srgb, var(--cook) 11%, transparent), transparent 75%);
   font-weight: 600;
 }
-.cook {
-  flex: none;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--cook);
-  color: var(--on-accent);
+.cook { flex: none; font-size: 15px; line-height: 1; }
+.key {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .tag.tag-cook { background: color-mix(in srgb, var(--cook) 14%, transparent); color: var(--cook); }
 .ing li .q { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }

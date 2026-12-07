@@ -106,7 +106,7 @@
               .map(
                 ([name, qty, flag]) =>
                   `<li${flag === "cook" ? ' class="is-cook"' : ""}><span class="nm">${esc(name)}${
-                    flag === "cook" ? '<span class="cook">🔥 Cook</span>' : ""
+                    flag === "cook" ? '<span class="cook" title="Needs cooking" aria-label="needs cooking">🔥</span>' : ""
                   }</span><span class="q">${esc(qty)}</span></li>`
               )
               .join("")}
@@ -114,7 +114,7 @@
           <div class="meal-meta">
             <span class="tag">${pct}% of day</span>
             <span class="tag">${meal.ingredients.length} ingredients</span>
-            ${cookCount ? `<span class="tag tag-cook">🔥 ${cookCount} to cook</span>` : `<span class="tag">No cooking</span>`}
+            ${cookCount ? `<span class="tag tag-cook">🔥 ${cookCount}</span>` : ""}
             ${meal.method ? `<span class="tag">${esc(meal.method)}</span>` : ""}
           </div>
         </div></div>
@@ -133,6 +133,7 @@
             (m) => `<div${single && m.key !== state.meal ? ' class="is-dim"' : ""}><i style="background:var(--${m.key})"></i>${m.label}<b>${fmt(day.meals[m.key].cal)}</b></div>`
           ).join("")}
         </div>
+        <p class="key"><span class="cook" aria-hidden="true">🔥</span> = needs cooking</p>
       </div>
       ${meals}
       <p class="swipe-hint">Swipe left or right to change day</p>
