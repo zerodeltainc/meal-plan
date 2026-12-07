@@ -8,6 +8,12 @@
     { key: "dinner", label: "Dinner", icon: "🍲" },
   ];
 
+  // Ingredient marks (third item of an ingredient in data.js)
+  const FLAGS = {
+    cook: { icon: "🔥", label: "needs cooking" },
+    toast: { icon: "🍞", label: "dry toast (pan or toaster)" },
+  };
+
   const $ = (sel) => document.querySelector(sel);
   const fmt = (n) => n.toLocaleString("en-US");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -88,7 +94,7 @@
       const meal = day.meals[m.key];
       const open = single || !closed.has(m.key);
       const pct = Math.round((meal.cal / day.total) * 100);
-      const cookCount = meal.ingredients.filter((i) => i[2] === "cook").length;
+      const countOf = (f) => meal.ingredients.filter((i) => i[2] === f).length;
       return `
       <article class="meal${open ? " is-open" : ""}" style="--c:var(--${m.key})">
         <button type="button" class="meal-head" data-meal="${m.key}" aria-expanded="${open}">
@@ -105,8 +111,10 @@
             ${meal.ingredients
               .map(
                 ([name, qty, flag]) =>
-                  `<li${flag === "cook" ? ' class="is-cook"' : ""}><span class="nm">${esc(name)}${
-                    flag === "cook" ? '<span class="cook" title="Needs cooking" aria-label="needs cooking">🔥</span>' : ""
+                  `<li${FLAGS[flag] ? ` class="is-${flag}"` : ""}><span class="nm">${esc(name)}${
+                    FLAGS[flag]
+                      ? `<span class="mark" title="${FLAGS[flag].label}" aria-label="${FLAGS[flag].label}">${FLAGS[flag].icon}</span>`
+                      : ""
                   }</span><span class="q">${esc(qty)}</span></li>`
               )
               .join("")}
@@ -114,7 +122,9 @@
           <div class="meal-meta">
             <span class="tag">${pct}% of day</span>
             <span class="tag">${meal.ingredients.length} ingredients</span>
-            ${cookCount ? `<span class="tag tag-cook">🔥 ${cookCount}</span>` : ""}
+            ${Object.entries(FLAGS)
+              .map(([f, d]) => (countOf(f) ? `<span class="tag tag-${f}">${d.icon} ${countOf(f)}</span>` : ""))
+              .join("")}
             ${meal.method ? `<span class="tag">${esc(meal.method)}</span>` : ""}
           </div>
         </div></div>
@@ -133,7 +143,9 @@
             (m) => `<div${single && m.key !== state.meal ? ' class="is-dim"' : ""}><i style="background:var(--${m.key})"></i>${m.label}<b>${fmt(day.meals[m.key].cal)}</b></div>`
           ).join("")}
         </div>
-        <p class="key"><span class="cook" aria-hidden="true">🔥</span> = needs cooking</p>
+        <p class="key">${Object.values(FLAGS)
+          .map((d) => `<span><span class="mark" aria-hidden="true">${d.icon}</span> = ${d.label}</span>`)
+          .join("")}</p>
       </div>
       ${meals}
       <p class="swipe-hint">Swipe left or right to change day</p>

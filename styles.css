@@ -8,6 +8,7 @@
   --brand-ink: #fffdf8;
   --on-accent: #ffffff;
   --cook: #d9480f;
+  --toast: #9a6a1e;
 
   --breakfast: #c97b10;
   --lunch: #4f8a4b;
@@ -33,6 +34,7 @@
     --brand-ink: #10241a;
     --on-accent: #14181a;
     --cook: #ff8a4c;
+    --toast: #e2b670;
     --breakfast: #f0a945;
     --lunch: #7cc276;
     --snack: #f08166;
@@ -262,14 +264,17 @@ main {
   font-size: 15px;
 }
 .ing li .nm { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
-.ing li.is-cook {
+.ing li.is-cook { --f: var(--cook); }
+.ing li.is-toast { --f: var(--toast); }
+.ing li.is-cook,
+.ing li.is-toast {
   margin: 0 -16px 0 -20px;
   padding-left: 20px;
   padding-right: 16px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--cook) 11%, transparent), transparent 75%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--f) 12%, transparent), transparent 75%);
   font-weight: 600;
 }
-.cook { flex: none; font-size: 15px; line-height: 1; }
+.mark { flex: none; font-size: 15px; line-height: 1; }
 .key {
   margin: 12px 0 0;
   padding-top: 10px;
@@ -277,10 +282,12 @@ main {
   font-size: 13px;
   color: var(--muted);
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }
+.key > span { display: inline-flex; align-items: center; gap: 6px; }
 .tag.tag-cook { background: color-mix(in srgb, var(--cook) 14%, transparent); color: var(--cook); }
+.tag.tag-toast { background: color-mix(in srgb, var(--toast) 16%, transparent); color: var(--toast); }
 .ing li .q { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
 .meal-meta {
   display: flex;

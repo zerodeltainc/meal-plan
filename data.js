@@ -1,6 +1,8 @@
 // Meal plan data — transcribed from "7-Day Vegetarian Portfolio Meal Plan".
 // Calories are estimates (±10–15%). Edit this file to change the plan.
-// Ingredient format: [name, quantity] or [name, quantity, "cook"] for items that need cooking.
+// Ingredient format: [name, quantity] or [name, quantity, flag]
+//   flag "cook"  = needs cooking (🔥)
+//   flag "toast" = dry toast on a pan or in the toaster, no oil or spread (🍞)
 window.MEAL_PLAN = {
   title: "7-Day Vegetarian Portfolio Plan",
   rules: ["No oil", "No dairy", "No paneer", "No sugar"],
@@ -76,7 +78,7 @@ window.MEAL_PLAN = {
           cal: 330,
           ingredients: [
             ["Brown lentil & vegetable soup", "1.5 cups", "cook"],
-            ["Sprouted whole-grain toast (no spread)", "1 slice"],
+            ["Sprouted whole-grain toast (no spread)", "1 slice", "toast"],
           ],
         },
         snack: {
@@ -95,7 +97,7 @@ window.MEAL_PLAN = {
             ["Okra", "", "cook"],
             ["Tomato", "", "cook"],
             ["Cumin", ""],
-            ["Whole-wheat tortilla", "1"],
+            ["Whole-wheat tortilla", "1", "toast"],
           ],
         },
       },
@@ -112,14 +114,14 @@ window.MEAL_PLAN = {
             ["Turmeric", ""],
             ["Spinach", "", "cook"],
             ["Mushrooms", "", "cook"],
-            ["Whole-grain toast (no spread)", "1 slice"],
+            ["Whole-grain toast (no spread)", "1 slice", "toast"],
           ],
         },
         lunch: {
           name: "Almond Butter Wrap",
           cal: 480,
           ingredients: [
-            ["Whole-grain wrap", "1"],
+            ["Whole-grain wrap", "1", "toast"],
             ["Almond butter", "2 tbsp"],
             ["Banana", "1"],
             ["Hemp seeds", "1 tbsp"],
@@ -171,7 +173,7 @@ window.MEAL_PLAN = {
             ["Cherry tomatoes", ""],
             ["Olives", ""],
             ["Lemon dressing (no oil)", ""],
-            ["Whole-grain bread (no spread)", "1 slice"],
+            ["Whole-grain bread (no spread)", "1 slice", "toast"],
           ],
         },
         snack: {
@@ -259,7 +261,7 @@ window.MEAL_PLAN = {
           name: "Hummus Sandwich",
           cal: 360,
           ingredients: [
-            ["Whole-grain bread", "2 slices"],
+            ["Whole-grain bread", "2 slices", "toast"],
             ["Hummus", "1/3 cup"],
             ["Avocado", ""],
             ["Cucumber", ""],
