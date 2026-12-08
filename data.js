@@ -12,7 +12,7 @@ window.MEAL_PLAN = {
   days: [
     {
       day: 1,
-      total: 1480,
+      total: 1540,
       meals: {
         breakfast: {
           name: "Oatmeal Bowl",
@@ -27,7 +27,7 @@ window.MEAL_PLAN = {
         },
         lunch: {
           name: "Chickpea & Barley Bowl",
-          cal: 360,
+          cal: 420,
           ingredients: [
             ["Barley (cooked)", "1 cup", "cook"],
             ["Chickpeas", "3/4 cup", "cook"],
@@ -104,11 +104,11 @@ window.MEAL_PLAN = {
     },
     {
       day: 3,
-      total: 1460,
+      total: 1500,
       meals: {
         breakfast: {
           name: "Tofu Scramble",
-          cal: 280,
+          cal: 320,
           ingredients: [
             ["Tofu", "5 oz", "cook"],
             ["Turmeric", "1/2 tsp"],
