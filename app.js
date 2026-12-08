@@ -8,7 +8,7 @@
     { key: "dinner", label: "Dinner", icon: "🍲" },
   ];
 
-  // Ingredient marks (third item of an ingredient in data.js)
+  // Ingredient marks (fourth item of an ingredient in data.js)
   const FLAGS = {
     cook: { icon: "🔥", label: "needs cooking" },
     toast: { icon: "🍞", label: "dry toast (pan or toaster)" },
@@ -35,6 +35,8 @@
     meal: MEAL_KEYS.includes(savedMeal) ? savedMeal : "all", // "all" or a meal key
   };
   const closed = new Set(); // meal keys the user collapsed
+  let showIngCal = load("show-ing-cal") === "1";
+  document.body.classList.toggle("show-ing-cal", showIngCal);
 
   // ---------- URL state ----------
   function readHash() {
@@ -94,7 +96,7 @@
       const meal = day.meals[m.key];
       const open = single || !closed.has(m.key);
       const pct = Math.round((meal.cal / day.total) * 100);
-      const countOf = (f) => meal.ingredients.filter((i) => i[2] === f).length;
+      const countOf = (f) => meal.ingredients.filter((i) => i[3] === f).length;
       return `
       <article class="meal${open ? " is-open" : ""}" style="--c:var(--${m.key})">
         <button type="button" class="meal-head" data-meal="${m.key}" aria-expanded="${open}">
@@ -110,12 +112,12 @@
           <ul class="ing">
             ${meal.ingredients
               .map(
-                ([name, qty, flag]) =>
+                ([name, qty, cal, flag]) =>
                   `<li${FLAGS[flag] ? ` class="is-${flag}"` : ""}><span class="nm">${esc(name)}${
                     FLAGS[flag]
                       ? `<span class="mark" title="${FLAGS[flag].label}" aria-label="${FLAGS[flag].label}">${FLAGS[flag].icon}</span>`
                       : ""
-                  }</span><span class="q">${esc(qty)}</span></li>`
+                  }</span><span class="q">${esc(qty)}</span><span class="ic">${cal != null ? `≈${fmt(cal)}` : ""}</span></li>`
               )
               .join("")}
           </ul>
@@ -146,6 +148,7 @@
         <p class="key">${Object.values(FLAGS)
           .map((d) => `<span><span class="mark" aria-hidden="true">${d.icon}</span> = ${d.label}</span>`)
           .join("")}</p>
+        <label class="toggle"><input type="checkbox" id="ing-cal"${showIngCal ? " checked" : ""} /> Show ingredient calories</label>
       </div>
       ${meals}
       <p class="swipe-hint">Swipe left or right to change day</p>
@@ -236,6 +239,13 @@
     const open = card.classList.toggle("is-open");
     h.setAttribute("aria-expanded", open);
     open ? closed.delete(key) : closed.add(key);
+  });
+
+  $("#view-day").addEventListener("change", (e) => {
+    if (e.target.id !== "ing-cal") return;
+    showIngCal = e.target.checked;
+    document.body.classList.toggle("show-ing-cal", showIngCal);
+    save("show-ing-cal", showIngCal ? "1" : "0");
   });
 
   $("#view-week").addEventListener("click", (e) => {

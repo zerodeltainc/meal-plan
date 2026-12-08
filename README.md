@@ -10,7 +10,7 @@ You need no build step, framework or dependencies. It runs as plain HTML, CSS an
 | `index.html` | Page shell |
 | `styles.css` | Styling (light and dark mode, iPhone safe areas) |
 | `app.js` | Day picker, Week view, swipe between days |
-| `data.js` | **The meal plan.** Edit this to change meals, ingredients or calories |
+| `data.js` | **The meal plan.** Edit this to change meals, ingredients or calories. Each ingredient is `[name, quantity, calories, flag]` |
 | `manifest.webmanifest`, `icon.svg`, `icon-180.png` | Home Screen app icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
@@ -32,6 +32,7 @@ Open the URL in Safari, tap **Share**, then tap **Add to Home Screen**. It opens
 
 - Tap a day button (Day 1–7) to open that day. Swipe left or right to go to the next or previous day.
 - Tap a meal card to collapse or expand its ingredients.
+- Tick **Show ingredient calories** (on the day summary card) to see an approximate calorie count next to each ingredient. The setting is remembered.
 - The app reopens on the last day you viewed. Use the **All Day / Breakfast / Lunch / Snack / Dinner** buttons to show a single meal; your choice stays as you switch days.
 - Links can point to a specific day, e.g. `.../meal-plan/#day=3` or `#view=week`.
 

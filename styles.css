@@ -288,7 +288,33 @@ main {
 .key > span { display: inline-flex; align-items: center; gap: 6px; }
 .tag.tag-cook { background: color-mix(in srgb, var(--cook) 14%, transparent); color: var(--cook); }
 .tag.tag-toast { background: color-mix(in srgb, var(--toast) 16%, transparent); color: var(--toast); }
-.ing li .q { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+.ing li .nm { flex: 1 1 auto; }
+.ing li .q { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; max-width: 55%; }
+/* Per-ingredient calories (toggled by the "Show ingredient calories" checkbox) */
+.ing li .ic { display: none; }
+.show-ing-cal .ing li .ic {
+  display: block;
+  flex: none;
+  min-width: 44px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--c, var(--brand));
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--brand); }
 .meal-meta {
   display: flex;
   flex-wrap: wrap;
